@@ -10,5 +10,8 @@ namespace backend.Data
             
         }
         public DbSet<Usuarios> Usuarios { get; set; }
+        public DbSet<Productos> Productos { get; set; }
+        public DbSet<Venta> Ventas { get; set; }
+
     }
 }

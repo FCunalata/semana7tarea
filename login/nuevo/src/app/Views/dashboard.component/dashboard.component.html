@@ -1,29 +1,32 @@
 <div id="area_imprimir">
-  <table>
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>Nombre</th>
-        <th>Apellido</th>
-        <th>Email</th>
-        <th>Estado</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for(usuario of lista_usaurio; track usuario.id; let i = $index){
-      <tr>
-        <td>{{ i + 1 }}</td>
-        <td>{{ usuario.nombre }}</td>
-        <td>{{ usuario.apellido }}</td>
-        <td>{{ usuario.email }}</td>
-        <td>{{ usuario.activo == false ? 'Usuario Inactivo' : 'Usuario Activo' }}</td>
-        <td>
-          <button>Editar</button>
-          <button>Eliminar</button>
-        </td>
-      </tr>
-      }
-    </tbody>
-  </table>
+  <h2>Ventas Registradas</h2>
+
+  <ng-container *ngFor="let grupo of ventasAgrupadas">
+    <h3>Cliente: {{ grupo.cliente }}</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Producto</th>
+          <th>Precio Unitario</th>
+          <th>Cantidad</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let venta of grupo.ventas; index as i; trackBy: trackById">
+          <td>{{ i + 1 }}</td>
+          <td>{{ venta.producto.descripcion }}</td>
+          <td>{{ venta.producto.precioUnitario }}</td>
+          <td>{{ venta.cantidad }}</td>
+          <td>{{ venta.totalProducto }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <br />
+  </ng-container>
 </div>
+
 <button (click)="imprimir()">Imprimir Tabla</button>
